@@ -1,0 +1,524 @@
+{
+  "category": "bottle",
+  "backend": "classical",
+  "images": 83,
+  "image_auroc": 0.8404761904761905,
+  "pixel_auroc_binned": 0.8152684545916726,
+  "aupro_0_30_binned": 0.5807072715916696,
+  "precision": 1.0,
+  "recall": 0.4444444444444444,
+  "f1": 0.6153846153846154,
+  "threshold": 2.194795647005419,
+  "latency_ms_p50": 34.6122999999352,
+  "latency_ms_p95": 38.72661999985212,
+  "pixel_resolution": 256,
+  "histogram_bins": 4096,
+  "warmup": 3,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.3",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "numpy": "2.4.4",
+  "device": "cpu",
+  "torch_threads": null,
+  "model_sha256": "bfe6d2ac3d9490207ca4648221cb22cbc5e1e517578793ab58c8ac3ca23828bc",
+  "records": [
+    {
+      "path": "test\\broken_large\\000.png",
+      "label": "broken_large",
+      "score": 2.013358568086198,
+      "latency_ms": 35.038899999563
+    },
+    {
+      "path": "test\\broken_large\\001.png",
+      "label": "broken_large",
+      "score": 2.9129138009082127,
+      "latency_ms": 34.6122999999352
+    },
+    {
+      "path": "test\\broken_large\\002.png",
+      "label": "broken_large",
+      "score": 1.4927550576208448,
+      "latency_ms": 34.9476000001232
+    },
+    {
+      "path": "test\\broken_large\\003.png",
+      "label": "broken_large",
+      "score": 2.301429384879787,
+      "latency_ms": 35.58599999996659
+    },
+    {
+      "path": "test\\broken_large\\004.png",
+      "label": "broken_large",
+      "score": 3.6493705340152274,
+      "latency_ms": 34.61470000002009
+    },
+    {
+      "path": "test\\broken_large\\005.png",
+      "label": "broken_large",
+      "score": 1.6373389002143803,
+      "latency_ms": 34.06069999982719
+    },
+    {
+      "path": "test\\broken_large\\006.png",
+      "label": "broken_large",
+      "score": 2.819848636540917,
+      "latency_ms": 34.68869999960589
+    },
+    {
+      "path": "test\\broken_large\\007.png",
+      "label": "broken_large",
+      "score": 1.4052552927610902,
+      "latency_ms": 35.399299999880895
+    },
+    {
+      "path": "test\\broken_large\\008.png",
+      "label": "broken_large",
+      "score": 3.043150123351269,
+      "latency_ms": 35.39050000017596
+    },
+    {
+      "path": "test\\broken_large\\009.png",
+      "label": "broken_large",
+      "score": 1.8979372819974762,
+      "latency_ms": 35.32809999978781
+    },
+    {
+      "path": "test\\broken_large\\010.png",
+      "label": "broken_large",
+      "score": 1.9109666903662634,
+      "latency_ms": 35.67209999982879
+    },
+    {
+      "path": "test\\broken_large\\011.png",
+      "label": "broken_large",
+      "score": 2.6054692817772165,
+      "latency_ms": 34.4796999997925
+    },
+    {
+      "path": "test\\broken_large\\012.png",
+      "label": "broken_large",
+      "score": 3.0550159486170987,
+      "latency_ms": 35.106500000438245
+    },
+    {
+      "path": "test\\broken_large\\013.png",
+      "label": "broken_large",
+      "score": 1.5868620116425909,
+      "latency_ms": 35.625900000013644
+    },
+    {
+      "path": "test\\broken_large\\014.png",
+      "label": "broken_large",
+      "score": 3.336029233832106,
+      "latency_ms": 34.6441000001505
+    },
+    {
+      "path": "test\\broken_large\\015.png",
+      "label": "broken_large",
+      "score": 2.0984243184260647,
+      "latency_ms": 35.00830000029964
+    },
+    {
+      "path": "test\\broken_large\\016.png",
+      "label": "broken_large",
+      "score": 3.0991527584357814,
+      "latency_ms": 35.95099999984086
+    },
+    {
+      "path": "test\\broken_large\\017.png",
+      "label": "broken_large",
+      "score": 3.353325850407259,
+      "latency_ms": 36.47769999952288
+    },
+    {
+      "path": "test\\broken_large\\018.png",
+      "label": "broken_large",
+      "score": 3.2227164523538976,
+      "latency_ms": 34.59480000037729
+    },
+    {
+      "path": "test\\broken_large\\019.png",
+      "label": "broken_large",
+      "score": 1.7957976421025037,
+      "latency_ms": 36.07409999949596
+    },
+    {
+      "path": "test\\broken_small\\000.png",
+      "label": "broken_small",
+      "score": 1.9622896614686243,
+      "latency_ms": 33.02810000059253
+    },
+    {
+      "path": "test\\broken_small\\001.png",
+      "label": "broken_small",
+      "score": 2.713846328912458,
+      "latency_ms": 34.07980000065436
+    },
+    {
+      "path": "test\\broken_small\\002.png",
+      "label": "broken_small",
+      "score": 3.639608484078397,
+      "latency_ms": 33.64899999996851
+    },
+    {
+      "path": "test\\broken_small\\003.png",
+      "label": "broken_small",
+      "score": 3.42826913347046,
+      "latency_ms": 35.96289999950386
+    },
+    {
+      "path": "test\\broken_small\\004.png",
+      "label": "broken_small",
+      "score": 3.6121414034242174,
+      "latency_ms": 34.10919999987527
+    },
+    {
+      "path": "test\\broken_small\\005.png",
+      "label": "broken_small",
+      "score": 1.4406078975470722,
+      "latency_ms": 33.68109999973967
+    },
+    {
+      "path": "test\\broken_small\\006.png",
+      "label": "broken_small",
+      "score": 2.039611089624968,
+      "latency_ms": 34.6348000002763
+    },
+    {
+      "path": "test\\broken_small\\007.png",
+      "label": "broken_small",
+      "score": 2.3825669139760532,
+      "latency_ms": 34.09130000000005
+    },
+    {
+      "path": "test\\broken_small\\008.png",
+      "label": "broken_small",
+      "score": 1.6111235955427141,
+      "latency_ms": 37.20489999977872
+    },
+    {
+      "path": "test\\broken_small\\009.png",
+      "label": "broken_small",
+      "score": 2.7807298976836026,
+      "latency_ms": 35.205799999857845
+    },
+    {
+      "path": "test\\broken_small\\010.png",
+      "label": "broken_small",
+      "score": 3.6451973711294445,
+      "latency_ms": 34.286299999621406
+    },
+    {
+      "path": "test\\broken_small\\011.png",
+      "label": "broken_small",
+      "score": 2.5228221952038647,
+      "latency_ms": 33.28880000026402
+    },
+    {
+      "path": "test\\broken_small\\012.png",
+      "label": "broken_small",
+      "score": 3.426706381949184,
+      "latency_ms": 35.258799999610346
+    },
+    {
+      "path": "test\\broken_small\\013.png",
+      "label": "broken_small",
+      "score": 1.5302822837958752,
+      "latency_ms": 34.387900000183436
+    },
+    {
+      "path": "test\\broken_small\\014.png",
+      "label": "broken_small",
+      "score": 2.49696957431968,
+      "latency_ms": 34.73840000060591
+    },
+    {
+      "path": "test\\broken_small\\015.png",
+      "label": "broken_small",
+      "score": 1.4025196920351453,
+      "latency_ms": 34.5670999995491
+    },
+    {
+      "path": "test\\broken_small\\016.png",
+      "label": "broken_small",
+      "score": 1.943137858340872,
+      "latency_ms": 34.574000000247906
+    },
+    {
+      "path": "test\\broken_small\\017.png",
+      "label": "broken_small",
+      "score": 3.269582583440398,
+      "latency_ms": 33.939299999474315
+    },
+    {
+      "path": "test\\broken_small\\018.png",
+      "label": "broken_small",
+      "score": 3.9078377272803313,
+      "latency_ms": 35.16779999972641
+    },
+    {
+      "path": "test\\broken_small\\019.png",
+      "label": "broken_small",
+      "score": 2.1619443559904044,
+      "latency_ms": 34.26029999991442
+    },
+    {
+      "path": "test\\broken_small\\020.png",
+      "label": "broken_small",
+      "score": 3.372046438799858,
+      "latency_ms": 41.22319999987667
+    },
+    {
+      "path": "test\\broken_small\\021.png",
+      "label": "broken_small",
+      "score": 2.575361093150692,
+      "latency_ms": 34.499000000323576
+    },
+    {
+      "path": "test\\contamination\\000.png",
+      "label": "contamination",
+      "score": 1.4129729315081898,
+      "latency_ms": 36.75759999987349
+    },
+    {
+      "path": "test\\contamination\\001.png",
+      "label": "contamination",
+      "score": 1.3189291665121923,
+      "latency_ms": 35.85829999974521
+    },
+    {
+      "path": "test\\contamination\\002.png",
+      "label": "contamination",
+      "score": 1.8278884421179482,
+      "latency_ms": 35.70209999998042
+    },
+    {
+      "path": "test\\contamination\\003.png",
+      "label": "contamination",
+      "score": 1.627386936872612,
+      "latency_ms": 34.411399999953574
+    },
+    {
+      "path": "test\\contamination\\004.png",
+      "label": "contamination",
+      "score": 1.7928457175209083,
+      "latency_ms": 33.94490000027872
+    },
+    {
+      "path": "test\\contamination\\005.png",
+      "label": "contamination",
+      "score": 1.7054994110806476,
+      "latency_ms": 38.01720000046771
+    },
+    {
+      "path": "test\\contamination\\006.png",
+      "label": "contamination",
+      "score": 2.0336209428741463,
+      "latency_ms": 40.53509999994276
+    },
+    {
+      "path": "test\\contamination\\007.png",
+      "label": "contamination",
+      "score": 3.7070492848854495,
+      "latency_ms": 35.3767999995398
+    },
+    {
+      "path": "test\\contamination\\008.png",
+      "label": "contamination",
+      "score": 1.3454706896747353,
+      "latency_ms": 39.38159999961499
+    },
+    {
+      "path": "test\\contamination\\009.png",
+      "label": "contamination",
+      "score": 1.4475430894395285,
+      "latency_ms": 35.66750000027241
+    },
+    {
+      "path": "test\\contamination\\010.png",
+      "label": "contamination",
+      "score": 1.5919663355172275,
+      "latency_ms": 37.8606000003856
+    },
+    {
+      "path": "test\\contamination\\011.png",
+      "label": "contamination",
+      "score": 1.595417211670714,
+      "latency_ms": 38.34980000010546
+    },
+    {
+      "path": "test\\contamination\\012.png",
+      "label": "contamination",
+      "score": 1.8667790488078184,
+      "latency_ms": 40.875599999708356
+    },
+    {
+      "path": "test\\contamination\\013.png",
+      "label": "contamination",
+      "score": 1.927927766898511,
+      "latency_ms": 34.734999999272986
+    },
+    {
+      "path": "test\\contamination\\014.png",
+      "label": "contamination",
+      "score": 2.0140467562564925,
+      "latency_ms": 34.207700000479235
+    },
+    {
+      "path": "test\\contamination\\015.png",
+      "label": "contamination",
+      "score": 1.4180615522618825,
+      "latency_ms": 35.654999999678694
+    },
+    {
+      "path": "test\\contamination\\016.png",
+      "label": "contamination",
+      "score": 1.886532810431255,
+      "latency_ms": 38.478399999803514
+    },
+    {
+      "path": "test\\contamination\\017.png",
+      "label": "contamination",
+      "score": 2.8595294149210235,
+      "latency_ms": 35.58049999992363
+    },
+    {
+      "path": "test\\contamination\\018.png",
+      "label": "contamination",
+      "score": 3.717917152495971,
+      "latency_ms": 33.35210000022926
+    },
+    {
+      "path": "test\\contamination\\019.png",
+      "label": "contamination",
+      "score": 1.4636707427951052,
+      "latency_ms": 33.319699999992736
+    },
+    {
+      "path": "test\\contamination\\020.png",
+      "label": "contamination",
+      "score": 1.5891345496735212,
+      "latency_ms": 38.75419999985752
+    },
+    {
+      "path": "test\\good\\000.png",
+      "label": "good",
+      "score": 1.4977648442649487,
+      "latency_ms": 34.23510000084207
+    },
+    {
+      "path": "test\\good\\001.png",
+      "label": "good",
+      "score": 1.3094718349114909,
+      "latency_ms": 32.99519999927725
+    },
+    {
+      "path": "test\\good\\002.png",
+      "label": "good",
+      "score": 1.662808713009607,
+      "latency_ms": 32.798499999444175
+    },
+    {
+      "path": "test\\good\\003.png",
+      "label": "good",
+      "score": 1.213416889148905,
+      "latency_ms": 32.03829999984009
+    },
+    {
+      "path": "test\\good\\004.png",
+      "label": "good",
+      "score": 1.3263262124231123,
+      "latency_ms": 32.91609999996581
+    },
+    {
+      "path": "test\\good\\005.png",
+      "label": "good",
+      "score": 1.6642006421555768,
+      "latency_ms": 33.43620000032388
+    },
+    {
+      "path": "test\\good\\006.png",
+      "label": "good",
+      "score": 1.6369414258553674,
+      "latency_ms": 33.62660000038886
+    },
+    {
+      "path": "test\\good\\007.png",
+      "label": "good",
+      "score": 1.3985960006521347,
+      "latency_ms": 33.40130000015051
+    },
+    {
+      "path": "test\\good\\008.png",
+      "label": "good",
+      "score": 1.664634361556056,
+      "latency_ms": 32.56930000043212
+    },
+    {
+      "path": "test\\good\\009.png",
+      "label": "good",
+      "score": 1.524183529035448,
+      "latency_ms": 32.86500000012893
+    },
+    {
+      "path": "test\\good\\010.png",
+      "label": "good",
+      "score": 1.577879903105643,
+      "latency_ms": 33.1105999994179
+    },
+    {
+      "path": "test\\good\\011.png",
+      "label": "good",
+      "score": 1.48956802979742,
+      "latency_ms": 35.51939999942988
+    },
+    {
+      "path": "test\\good\\012.png",
+      "label": "good",
+      "score": 1.448110870695465,
+      "latency_ms": 33.47050000047602
+    },
+    {
+      "path": "test\\good\\013.png",
+      "label": "good",
+      "score": 1.674189071701157,
+      "latency_ms": 32.56570000030479
+    },
+    {
+      "path": "test\\good\\014.png",
+      "label": "good",
+      "score": 1.7793020129263477,
+      "latency_ms": 33.278900000368594
+    },
+    {
+      "path": "test\\good\\015.png",
+      "label": "good",
+      "score": 1.3639784286944192,
+      "latency_ms": 34.1456999994989
+    },
+    {
+      "path": "test\\good\\016.png",
+      "label": "good",
+      "score": 1.550102372814315,
+      "latency_ms": 32.90199999992183
+    },
+    {
+      "path": "test\\good\\017.png",
+      "label": "good",
+      "score": 1.5133228720716965,
+      "latency_ms": 33.05339999951684
+    },
+    {
+      "path": "test\\good\\018.png",
+      "label": "good",
+      "score": 1.154743730467053,
+      "latency_ms": 33.08759999981703
+    },
+    {
+      "path": "test\\good\\019.png",
+      "label": "good",
+      "score": 1.7363644783958505,
+      "latency_ms": 32.97449999990931
+    }
+  ]
+}

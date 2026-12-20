@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+data/
+.pytest_cache/
+artifacts/*
+!artifacts/model.npz
+!artifacts/classical-demo.npz
+!artifacts/mvtec-bottle-resnet18.npz
+!artifacts/mvtec-bottle-resnet18.json
+!artifacts/mvtec-bottle-classical.json
+!artifacts/synthetic-evaluation.json

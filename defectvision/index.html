@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Defect Vision | Inspection console</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1019;color:#e4ecf7;font:15px system-ui,sans-serif}header{padding:22px 5%;border-bottom:1px solid #273447;display:flex;align-items:center;justify-content:space-between}h1{font-size:24px;margin:0;letter-spacing:-1px}small,.muted{color:#9badc3}.tag{color:#60e4b4;border:1px solid #245c50;border-radius:20px;padding:6px 12px;font-size:12px}main{max-width:1320px;margin:auto;padding:32px 5%}h2{font-size:30px;margin:0 0 5px;letter-spacing:-1px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:20px;margin-top:25px}.panel{background:#111b29;border:1px solid #273447;border-radius:15px;padding:20px}.eyebrow{font-size:11px;letter-spacing:1.7px;color:#91a8c4;font-weight:700}.stage{position:relative;background:#080e16;border:1px solid #26374a;border-radius:10px;aspect-ratio:1.5;overflow:hidden;display:grid;place-items:center;margin:14px 0}.stage canvas{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}.placeholder{text-align:center;color:#8ca1ba;padding:20px}.actions{display:flex;gap:9px;flex-wrap:wrap}button,.upload,select{border:1px solid #34455b;background:#1b293c;color:#e6effb;padding:10px 14px;border-radius:8px;cursor:pointer;font:inherit}.primary{background:#42d6ae;color:#062820;border-color:#42d6ae;font-weight:700}button:disabled{opacity:.5;cursor:default}input[type=file]{display:none}.metric{padding:16px 0;border-bottom:1px solid #29374a}.value{font-size:27px;font-weight:650;margin-top:5px}.status{font-size:21px;color:#a8b9cf}.bad{color:#ff817a}.good{color:#60e4b4}.switch{display:flex;gap:8px;align-items:center;margin-top:16px;color:#aabbd1}.log{font:12px ui-monospace,monospace;color:#aabbd1;max-height:145px;overflow:auto;white-space:pre-wrap}.legend{height:7px;border-radius:9px;background:linear-gradient(90deg,#263447,#ffdc58,#ff453a);margin:10px 0 4px}.error{color:#ff817a;min-height:20px;margin-top:8px}@media(max-width:760px){.layout{grid-template-columns:1fr}main{padding:20px 4%}}
+</style></head><body>
+<header><div><h1>Defect Vision</h1><small>Industrial inspection console</small></div><span class="tag" id="modelTag">Connecting</span></header>
+<main><div class="eyebrow">VISUAL QUALITY CONTROL</div><h2>Inspection workspace</h2><div class="muted">Analyze a still image or stream frames from your camera.</div>
+<div class="layout"><section class="panel"><div class="eyebrow">IMAGE INPUT</div>
+<div class="stage"><div class="placeholder" id="placeholder">Select an image or start the camera</div><canvas id="view" hidden></canvas></div>
+<div class="actions"><label class="upload primary" for="file">Upload image</label><input id="file" type="file" accept="image/*"><select id="samples" aria-label="Choose example"><option value="">Example image</option></select><button id="camera">Start camera</button><button id="stop" disabled>Stop</button></div>
+<div class="switch"><input type="checkbox" id="heat" checked><label for="heat">Show anomaly heatmap</label></div><div class="switch"><input type="checkbox" id="boxes"><label for="boxes">Show detected regions</label></div><div class="error" id="error"></div></section>
+<aside class="panel"><div class="eyebrow">INSPECTION RESULT</div>
+<div class="metric"><small>Decision</small><div class="value status" id="decision">Awaiting input</div></div>
+<div class="metric"><small>Anomaly score</small><div class="value" id="score">—</div></div>
+<div class="metric"><small>Decision threshold</small><div class="value" id="threshold">—</div></div>
+<div class="metric"><small>Processing time</small><div class="value" id="latency">—</div></div>
+<div class="metric"><small>Heat intensity</small><div class="legend"></div><small>Low ··· High</small></div>
+<div class="metric"><div class="eyebrow">EVENT LOG</div><div class="log" id="log"></div></div></aside></div></main>
+<script>
+const $=id=>document.getElementById(id), canvas=$('view'), ctx=canvas.getContext('2d');
+let stream=null, running=false, last=null, revision=0;
+function log(s){$('log').textContent=new Date().toLocaleTimeString()+'  '+s+'\n'+$('log').textContent.slice(0,1800)}
+function decode(src){return new Promise((resolve,reject)=>{let i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src})}
+function draw(){if(!last)return;let {img,heat,result}=last;canvas.hidden=false;$('placeholder').hidden=true;canvas.width=img.width||img.videoWidth;canvas.height=img.height||img.videoHeight;ctx.drawImage(img,0,0,canvas.width,canvas.height);if($('heat').checked&&heat){ctx.imageSmoothingEnabled=true;ctx.drawImage(heat,0,0,canvas.width,canvas.height)}if($('boxes').checked){ctx.strokeStyle='#ff817a';ctx.lineWidth=Math.max(2,canvas.width/200);for(let [x,y,X,Y] of result.regions){ctx.strokeRect(x*canvas.width,y*canvas.height,(X-x)*canvas.width,(Y-y)*canvas.height)}}}
+async function inspect(blob,img,rev){
+let res=await fetch('/predict',{method:'POST',body:blob});let r=await res.json();if(!res.ok)throw Error(r.error);let heat=await decode('data:image/png;base64,'+r.heatmap);if(rev!==revision)return;
+let snapshot=document.createElement('canvas');snapshot.width=img.width||img.videoWidth;snapshot.height=img.height||img.videoHeight;snapshot.getContext('2d').drawImage(img,0,0);last={img:snapshot,heat,result:r};draw();$('decision').textContent=r.defect?'Defect detected':'Normal';$('decision').className='value status '+(r.defect?'bad':'good');$('score').textContent=r.score.toFixed(3);$('threshold').textContent=r.threshold.toFixed(3);$('latency').textContent=r.latency_ms+' ms';$('error').textContent='';log((r.defect?'DEFECT':'NORMAL')+'  '+r.score.toFixed(3));
+}
+function stop(){running=false;revision++;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('stop').disabled=true;$('camera').disabled=false}
+$('stop').onclick=stop;
+$('heat').onchange=draw;$('boxes').onchange=draw;
+fetch('/samples').then(r=>r.json()).then(names=>names.forEach((name,i)=>$('samples').add(new Option(name,String(i)))));
+$('samples').onchange=async e=>{if(e.target.value==='')return;stop();let rev=revision;try{let response=await fetch('/sample/'+e.target.value);if(!response.ok)throw Error('Example unavailable');let blob=await response.blob();let frame=await createImageBitmap(blob);try{await inspect(blob,frame,rev)}finally{frame.close()}}catch(err){$('error').textContent=err.message}};
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;stop();let rev=revision;try{let url=URL.createObjectURL(f);let im=await decode(url);await inspect(f,im,rev);URL.revokeObjectURL(url)}catch(err){$('error').textContent=err.message||'Image could not be processed'}};
+$('camera').onclick=async()=>{try{if(!navigator.mediaDevices)throw Error('Camera requires localhost or HTTPS');stream=await navigator.mediaDevices.getUserMedia({video:{width:640,height:480},audio:false});let video=document.createElement('video');video.srcObject=stream;video.muted=true;await video.play();running=true;let rev=++revision;$('camera').disabled=true;$('stop').disabled=false;
+let capture=document.createElement('canvas'), c=capture.getContext('2d');while(running&&rev===revision){capture.width=video.videoWidth;capture.height=video.videoHeight;c.drawImage(video,0,0);let blob=await new Promise(r=>capture.toBlob(r,'image/jpeg',.85));let frame=await createImageBitmap(blob);try{await inspect(blob,frame,rev)}finally{frame.close()}await new Promise(r=>setTimeout(r,40))}}
+catch(err){$('error').textContent=err.message;stop()}};
+fetch('/health').then(r=>r.json()).then(m=>{$('modelTag').textContent='● '+m.backend+' ready'}).catch(()=>{$('modelTag').textContent='Server unavailable'});
+log('Console initialized');
+</script></body></html>
+
